@@ -143,18 +143,6 @@ private:
 	std::vector<double> values;
 };
 
-class Pct90 : public Pct {
-public:
-	Pct90() : Pct(0.9) {
-	}
-};
-
-class Pct95 : public Pct {
-public:
-	Pct95() : Pct(0.95) {
-	}
-};
-
 int main() {
 
 	const size_t statistics_count = 6;
@@ -164,8 +152,8 @@ int main() {
 	statistics[1] = new Max{};
 	statistics[2] = new Mean{};
 	statistics[3] = new StdDev{};
-	statistics[4] = new Pct90{};
-	statistics[5] = new Pct95{};
+	statistics[4] = new Pct(0.9);
+	statistics[5] = new Pct(0.95);
 
 	double val = 0;
 	while (std::cin >> val) {
