@@ -3,6 +3,7 @@
 #include <vector>
 #include <algorithm>
 #include <string>
+#include <cmath>
 
 class IStatistics {
 public:
@@ -127,9 +128,10 @@ public:
 		if (values.empty()) {
 			return 0;
 		}
+
 		auto sorted = values;
-		std::sort(sorted.begin(), sorted.end());
 		size_t index = static_cast<size_t>(m_percentile * sorted.size());
+		std::nth_element(sorted.begin(), sorted.begin() + index, sorted.end());
 		return sorted[index];
 	}
 
